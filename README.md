@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DemandFluence Website
 
-## Getting Started
+A responsive marketing website for DemandFluence, a B2B lead generation and demand generation company. The site introduces the company's services, approach, client feedback, blog content, and contact options..
+## Features
 
-First, run the development server:
+
+- Responsive homepage with service, company, testimonial, blog, and FAQ sections
+- Navigation menus for services, industries, resources, and company information
+- Client logo slider and service/strategy cards
+- Interactive FAQ accordion
+- Contact buttons that open the enquiry modal
+- Enquiry form UI with name, phone, business email, website, and target-region fields
+- Shared navigation, footer, and enquiry widget across the site
+- SEO title and description metadata
+
+> **Enquiry form note:** The form currently displays a confirmation in the browser but does not send submissions to a server. Connect an API or form service before using it to collect real enquiries.
+
+## Tech stack
+
+- Next.js 16 with the App Router
+- React 19 and TypeScript
+- Tailwind CSS 4
+- Lucide React icons
+
+## Requirements
+
+- Node.js compatible with the installed Next.js version
+- npm
+
+## Run locally
+
+Clone the repository, then from the project directory install dependencies and start the development server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local development server |
+| `npm run lint` | Run ESLint |
+| `npm run build` | Create a production build |
+| `npm run start` | Serve the production build locally |
 
-## Learn More
+To check a production build:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run lint
+npm run build
+npm run start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```text
+src/
+├── app/
+│   ├── globals.css      # Global styles and Tailwind CSS import
+│   ├── layout.tsx       # Shared page layout, metadata, navbar, footer, enquiry widget
+│   └── page.tsx         # Homepage sections
+├── components/          # Reusable navigation, content, and interaction components
+└── data/
+    └── homeData.ts      # Navigation, services, testimonials, blog, and FAQ content
+```
 
-## Deploy on Vercel
+Update the homepage content in `src/data/homeData.ts`. Edit the homepage layout in `src/app/page.tsx`, shared components in `src/components/`, and global styling in `src/app/globals.css`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The project can be deployed to [Vercel](https://vercel.com/): import the GitHub repository, allow Vercel to detect Next.js, and deploy. No environment variables are currently defined in the project.
