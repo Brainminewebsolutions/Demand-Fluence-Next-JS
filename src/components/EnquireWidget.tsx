@@ -6,18 +6,11 @@ import { X, CheckCircle2, MessageSquare } from "lucide-react";
 export default function EnquireWidget() {
   const [open, setOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState("");
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [email, setEmail] = useState("");
-  const [websiteUrl, setWebsiteUrl] = useState("");
   const [selectedRegions, setSelectedRegions] = useState<string[]>(["India"]);
 
   useEffect(() => {
     const handler = () => {
       setSubmitted(false);
-      setError("");
       setOpen(true);
     };
     window.addEventListener("open-enquiry-modal", handler);
@@ -32,41 +25,9 @@ export default function EnquireWidget() {
     );
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setError("");
-    setSubmitting(true);
-    try {
-      const res = await fetch("/api/enquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          form_name: "Enquire Now Modal",
-          name,
-          phone,
-          email,
-          websiteUrl,
-          regions: selectedRegions,
-          page_title: document.title,
-          page_url: window.location.href,
-          referrer: document.referrer,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.ok) {
-        setError(data.error || "Something went wrong. Please try again.");
-        return;
-      }
-      setSubmitted(true);
-      setName("");
-      setPhone("");
-      setEmail("");
-      setWebsiteUrl("");
-    } catch {
-      setError("Network error. Please try again.");
-    } finally {
-      setSubmitting(false);
-    }
+    setSubmitted(true);
   };
 
   return (
@@ -140,8 +101,6 @@ export default function EnquireWidget() {
                       <input
                         type="text"
                         required
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
                         placeholder="Name"
                         className="w-full rounded-md border border-gray-300 px-3.5 py-2.5 text-sm focus:border-[#003366] focus:ring-1 focus:ring-[#003366] focus:outline-none transition-all"
                       />
@@ -153,8 +112,6 @@ export default function EnquireWidget() {
                       <input
                         type="tel"
                         required
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
                         placeholder="Phone Number"
                         className="w-full rounded-md border border-gray-300 px-3.5 py-2.5 text-sm focus:border-[#003366] focus:ring-1 focus:ring-[#003366] focus:outline-none transition-all"
                       />
@@ -175,8 +132,6 @@ export default function EnquireWidget() {
                       <input
                         type="email"
                         required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
                         placeholder="xyz@business.com"
                         className="w-full rounded-md border border-gray-300 px-3.5 py-2.5 text-sm focus:border-[#003366] focus:ring-1 focus:ring-[#003366] focus:outline-none transition-all"
                       />
@@ -188,8 +143,6 @@ export default function EnquireWidget() {
                       <input
                         type="text"
                         required
-                        value={websiteUrl}
-                        onChange={(e) => setWebsiteUrl(e.target.value)}
                         placeholder="Website URL"
                         className="w-full rounded-md border border-gray-300 px-3.5 py-2.5 text-sm focus:border-[#003366] focus:ring-1 focus:ring-[#003366] focus:outline-none transition-all"
                       />
@@ -218,18 +171,11 @@ export default function EnquireWidget() {
                     </div>
                   </div>
 
-                  {error && (
-                    <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-md px-3 py-2">
-                      {error}
-                    </p>
-                  )}
-
                   <button
                     type="submit"
-                    disabled={submitting}
-                    className="w-full bg-[#003366] hover:bg-[#002244] disabled:opacity-60 text-white font-semibold py-3 rounded-md text-sm tracking-wider uppercase transition-all duration-200 hover:shadow-md cursor-pointer mt-2"
+                    className="w-full bg-[#003366] hover:bg-[#002244] text-white font-semibold py-3 rounded-md text-sm tracking-wider uppercase transition-all duration-200 hover:shadow-md cursor-pointer mt-2"
                   >
-                    {submitting ? "SUBMITTING..." : "SUBMIT"}
+                    SUBMIT
                   </button>
                 </form>
               </>
