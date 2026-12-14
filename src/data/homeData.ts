@@ -18,21 +18,21 @@ export const NAV_MENUS = {
   whoWeAre: {
     col1Heading: "Our Organization",
     col1: [
-      { label: "Leaders", href: "#about" },
-      { label: "Locations", href: "#footer" },
-      { label: "How We Succeed", href: "#approach" },
-      { label: "Why We Exist", href: "#about" },
+      { label: "Leaders", href: "/leaders" },
+      { label: "Locations", href: "https://maps.app.goo.gl/xrpp6TFAG19V3LUs8" },
+      { label: "How We Succeed", href: "/how-we-succeed" },
+      { label: "Why We Exist", href: "/why-we-exist" },
     ] as NavItem[],
     col2Heading: "Join Us",
     col2: [
-      { label: "Culture @ DemandFluence", href: "#footer" },
-      { label: "Careers Offered", href: "#footer" },
-      { label: "Perquisites & Benefits", href: "#footer" },
-      { label: "Apply Now", href: "#footer" },
+      { label: "Culture @ DemandFluence", href: "/culture-demandfluence" },
+      { label: "Careers Offered", href: "/careers" },
+      { label: "Perquisites & Benefits", href: "/perquisites-benefits" },
+      { label: "Apply Now", href: "/apply-now" },
     ] as NavItem[],
     col3: [
-      { label: "Contact Us", href: "#footer" },
-      { label: "Blogs", href: "#blog" },
+      { label: "Contact Us", href: "/contact-us" },
+      { label: "Blogs", href: "/blog" },
     ] as NavItem[],
   },
   whatWeDoColumns: [
@@ -105,9 +105,9 @@ export const NAV_MENUS = {
     ],
   },
   joinUs: [
-    { label: "Perquisites & Benefits", href: "#footer", iconName: "FileText" },
-    { label: "Careers Offered", href: "#footer", iconName: "Briefcase" },
-    { label: "Culture @ DemandFluence", href: "#footer", iconName: "Users" },
+    { label: "Perquisites & Benefits", href: "/perquisites-benefits", iconName: "FileText" },
+    { label: "Careers Offered", href: "/careers", iconName: "Briefcase" },
+    { label: "Culture @ DemandFluence", href: "/culture-demandfluence", iconName: "Users" },
   ],
 };
 
@@ -350,8 +350,8 @@ export const FOOTER_LINKS = {
     { label: "Meet the Team", href: "#about" },
     { label: "Sitemap", href: "#" },
     { label: "Latest Blogs", href: "#blog" },
-    { label: "How we succeed", href: "#approach" },
-    { label: "Contact", href: "#footer" },
+    { label: "How we succeed", href: "/how-we-succeed" },
+    { label: "Contact", href: "/contact-us" },
   ],
   servicesCol1: [
     { label: "Data Services", href: "#services-deep-dive" },
@@ -377,7 +377,7 @@ export const FOOTER_LINKS = {
   servicesCol4: [
     { label: "Install Based Lead Generation", href: "#personalized-grid" },
     { label: "Intent Based Lead Generation", href: "#personalized-grid" },
-    { label: "Perquisites & Benefits", href: "#footer" },
-    { label: "Culture @ DemandFluence", href: "#footer" },
+    { label: "Perquisites & Benefits", href: "/perquisites-benefits" },
+    { label: "Culture @ DemandFluence", href: "/culture-demandfluence" },
   ],
 };

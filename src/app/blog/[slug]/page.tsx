@@ -1,7 +1,13 @@
 import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import BlogPostTemplate from "@/components/BlogPostTemplate";
-import { getPublishedPost, getPublishedSlugs, getRedirectTarget } from "@/lib/posts";
+import {
+  getAdjacentPosts,
+  getPublishedPost,
+  getPublishedSlugs,
+  getRecentPosts,
+  getRedirectTarget,
+} from "@/lib/posts";
 import { buildPostMetadata } from "@/lib/post-metadata";
 
 type Params = { slug: string };
@@ -37,5 +43,17 @@ export default async function BlogPostPage({
     notFound();
   }
 
-  return <BlogPostTemplate post={post} />;
+  const [recentPosts, adjacent] = await Promise.all([
+    getRecentPosts(5, post.id),
+    getAdjacentPosts(post),
+  ]);
+
+  return (
+    <BlogPostTemplate
+      post={post}
+      recentPosts={recentPosts}
+      previousPost={adjacent.previous}
+      nextPost={adjacent.next}
+    />
+  );
 }

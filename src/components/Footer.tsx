@@ -65,7 +65,7 @@ export default function Footer() {
                 GOOGLE MAP LINK
               </p>
               <a
-                href="https://maps.google.com/?q=DemandFluence+Pune"
+                href="https://maps.app.goo.gl/xrpp6TFAG19V3LUs8"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-base font-medium text-gray-200 hover:text-white tracking-wide"

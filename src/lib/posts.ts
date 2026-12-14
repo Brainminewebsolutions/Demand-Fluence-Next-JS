@@ -138,3 +138,59 @@ export async function getRedirectTarget(type: PostType, oldSlug: string) {
     .maybeSingle();
   return post ? postPath(post.post_type as PostType, post.slug) : null;
 }
+
+export type PostSummary = Pick<
+  Post,
+  "id" | "post_type" | "slug" | "title" | "featured_image_url" | "featured_image_alt" | "published_at" | "updated_at"
+>;
+
+export async function getRecentPosts(limit = 5, excludeId?: string): Promise<PostSummary[]> {
+  if (!hasPublicSupabaseEnv()) return [];
+  let query = createPublicClient()
+    .from("posts")
+    .select("id, post_type, slug, title, featured_image_url, featured_image_alt, published_at, updated_at")
+    .eq("status", "published")
+    .order("published_at", { ascending: false })
+    .limit(excludeId ? limit + 1 : limit);
+
+  if (excludeId) query = query.neq("id", excludeId);
+
+  const { data, error } = await query;
+  if (error) return [];
+  return ((data ?? []) as PostSummary[]).slice(0, limit);
+}
+
+export async function getAdjacentPosts(
+  post: Pick<Post, "id" | "published_at" | "updated_at">,
+): Promise<{ previous: PostSummary | null; next: PostSummary | null }> {
+  if (!hasPublicSupabaseEnv()) return { previous: null, next: null };
+  const pivot = post.published_at ?? post.updated_at;
+  const client = createPublicClient();
+  const cols = "id, post_type, slug, title, featured_image_url, featured_image_alt, published_at, updated_at";
+
+  const [prevRes, nextRes] = await Promise.all([
+    client
+      .from("posts")
+      .select(cols)
+      .eq("status", "published")
+      .neq("id", post.id)
+      .lt("published_at", pivot)
+      .order("published_at", { ascending: false })
+      .limit(1)
+      .maybeSingle(),
+    client
+      .from("posts")
+      .select(cols)
+      .eq("status", "published")
+      .neq("id", post.id)
+      .gt("published_at", pivot)
+      .order("published_at", { ascending: true })
+      .limit(1)
+      .maybeSingle(),
+  ]);
+
+  return {
+    previous: (prevRes.data as PostSummary | null) ?? null,
+    next: (nextRes.data as PostSummary | null) ?? null,
+  };
+}

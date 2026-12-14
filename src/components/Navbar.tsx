@@ -247,17 +247,22 @@ export default function Navbar() {
                         {NAV_MENUS.whoWeAre.col1Heading}
                       </h4>
                       <ul className="space-y-2.5 text-sm text-[#1e242b]">
-                        {NAV_MENUS.whoWeAre.col1.map((link) => (
-                          <li key={link.label}>
-                            <a
-                              href={link.href}
-                              onClick={closeMenu}
-                              className="hover:text-[#003366] hover:translate-x-1 inline-block transition-all"
-                            >
-                              {link.label}
-                            </a>
-                          </li>
-                        ))}
+                        {NAV_MENUS.whoWeAre.col1.map((link) => {
+                          const isExternal = link.href.startsWith("http");
+                          return (
+                            <li key={link.label}>
+                              <a
+                                href={link.href}
+                                target={isExternal ? "_blank" : undefined}
+                                rel={isExternal ? "noopener noreferrer" : undefined}
+                                onClick={closeMenu}
+                                className="hover:text-[#003366] hover:translate-x-1 inline-block transition-all"
+                              >
+                                {link.label}
+                              </a>
+                            </li>
+                          );
+                        })}
                       </ul>
                     </div>
 
@@ -303,7 +308,7 @@ export default function Navbar() {
                           GOOGLE MAP LINK
                         </p>
                         <a
-                          href="https://maps.google.com/?q=DemandFluence+Pune"
+                          href="https://maps.app.goo.gl/xrpp6TFAG19V3LUs8"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-lg font-medium text-[#003366] hover:underline"
@@ -472,19 +477,16 @@ export default function Navbar() {
                     </div>
 
                     <div className="col-span-4 flex justify-center">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          closeMenu();
-                          openEnquiry();
-                        }}
+                      <Link
+                        href="/apply-now"
+                        onClick={closeMenu}
                         className="inline-flex items-center gap-3 bg-[#003366] hover:bg-[#002244] text-white font-semibold text-sm tracking-wider px-6 py-3 rounded-full ring-2 ring-[#003366] ring-offset-2 transition-all hover:scale-105 cursor-pointer shadow-md"
                       >
                         <span>APPLY NOW</span>
                         <span className="w-7 h-7 rounded-full bg-white text-[#003366] flex items-center justify-center">
                           <ChevronsRight className="w-4 h-4" />
                         </span>
-                      </button>
+                      </Link>
                     </div>
                   </div>
                 </div>
