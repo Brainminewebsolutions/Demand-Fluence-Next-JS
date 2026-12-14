@@ -20,11 +20,11 @@ A responsive marketing website for DemandFluence, a B2B lead generation and dema
 - Next.js 16 with the App Router
 - React 19 and TypeScript
 - Tailwind CSS 4
-- Lucide React icons
+- Lucide React icons.
 
 ## Requirements
 
-- Node.js compatible with the installed Next.js version
+- Node.js compatible with the installed Next.js version.
 - npm
 
 ## Run locally

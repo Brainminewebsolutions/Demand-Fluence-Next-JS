@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import EnquireWidget from "@/components/EnquireWidget";
+import SiteOnly from "@/components/SiteOnly";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,10 +33,14 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-[#1e242b]">
-        <Navbar />
+        <SiteOnly>
+          <Navbar />
+        </SiteOnly>
         <main className="flex-1">{children}</main>
-        <Footer />
-        <EnquireWidget />
+        <SiteOnly>
+          <Footer />
+          <EnquireWidget />
+        </SiteOnly>
       </body>
     </html>
   );
