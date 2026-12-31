@@ -91,7 +91,7 @@ export default function BangaloreLeadGenPage() {
                 Imagine having a dedicated team that handles prospect identification, audience targeting, and multi-channel campaigns so your sales team can focus on closing deals. Our lead generation process includes strategic content creation, SEO optimization, paid advertising, and lead nurturing to move prospects through the funnel and generate sales-ready leads.
               </p>
               <p>
-                With verified contact data, structured outreach campaigns, and a focus on sales-ready leads, our services enhance productivity and shorten your sales cycle. You'll receive leads with genuine interest in your solutions.
+                With verified contact data, structured outreach campaigns, and a focus on sales-ready leads, our services enhance productivity and shorten your sales cycle. You&apos;ll receive leads with genuine interest in your solutions.
               </p>
             </div>
           </div>
