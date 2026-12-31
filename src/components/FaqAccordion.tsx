@@ -1,44 +1,50 @@
 "use client";
 
-import React, { useState } from "react";
-import { Plus, Minus } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { FAQS } from "@/data/homeData";
+import { useState } from "react";
 
 export default function FaqAccordion() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [activeQuestion, setActiveQuestion] = useState<string | null>(null);
+
+  const toggleItem = (question: string) => {
+    setActiveQuestion((prev) => (prev === question ? null : question));
+  };
+
+  const isOpen = (question: string) => activeQuestion === question;
 
   return (
-    <div className="space-y-2.5">
-      {FAQS.map((faq, idx) => {
-        const isOpen = openIndex === idx;
-        return (
-          <div
-            key={faq.question}
-            className="border border-gray-200 rounded-md overflow-hidden bg-white"
+    <div className="space-y-3">
+      {FAQS.map((item) => (
+        <div
+          key={item.question}
+          className="group rounded-xl border border-gray-200 overflow-hidden transition-all"
+        >
+          <button
+            type="button"
+            onClick={() => toggleItem(item.question)}
+            aria-expanded={isOpen(item.question)}
+            className={`flex items-center justify-between gap-4 w-full px-5 py-4 cursor-pointer list-none font-semibold text-sm sm:text-base text-left transition-colors ${
+              isOpen(item.question)
+                ? "bg-[#003366] text-white border-[#003366]"
+                : "bg-[#f8fafc] text-[#002244] border-transparent"
+            }`}
           >
-            <button
-              onClick={() => setOpenIndex(isOpen ? null : idx)}
-              className={`w-full flex items-center justify-between px-5 py-3.5 text-left text-sm sm:text-base font-medium transition-colors cursor-pointer ${
-                isOpen
-                  ? "bg-[#003366] text-white"
-                  : "bg-white text-[#1e242b] hover:bg-gray-50"
+            <span>{item.question}</span>
+            <ChevronDown
+              className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
+                isOpen(item.question) ? "rotate-180 text-white" : "text-[#003366]"
               }`}
-            >
-              <span>{faq.question}</span>
-              {isOpen ? (
-                <Minus className="w-4 h-4 shrink-0" />
-              ) : (
-                <Plus className="w-4 h-4 shrink-0 text-[#003366]" />
-              )}
-            </button>
-            {isOpen && (
-              <div className="px-5 py-4 text-sm text-[#54595f] leading-relaxed bg-white border-t border-gray-100">
-                {faq.answer}
-              </div>
-            )}
-          </div>
-        );
-      })}
+              aria-hidden="true"
+            />
+          </button>
+          {isOpen(item.question) && (
+            <div className="px-5 pb-4 text-sm text-[#54595f] leading-relaxed border-t border-[#003366]/30 pt-3 bg-white">
+              {item.answer}
+            </div>
+          )}
+        </div>
+      ))}
     </div>
   );
 }

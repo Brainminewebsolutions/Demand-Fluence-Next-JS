@@ -1,0 +1,3 @@
+- [Homepage FAQ Design](src/components/FaqAccordion.tsx) — Updated to match service page design with dark blue active tab, white background, and blue border on open questions
+- [B2B Appointment Setting Services Page](src/app/b2b-appointment-setting-services/page.tsx) — Created with proper background image and consistent FAQ design matching all service pages
+- [Navigation Link Updates](src/data/homeData.ts) — Updated NAV_MENUS links to use proper paths instead of hash fragments
